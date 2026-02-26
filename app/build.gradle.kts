@@ -36,6 +36,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":utils"))
+
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)

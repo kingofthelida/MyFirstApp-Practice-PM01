@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "MyFirstApp"
 include(":app")
+include(":utils")
