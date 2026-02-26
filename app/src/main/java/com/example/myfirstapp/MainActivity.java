@@ -1,64 +1,87 @@
 package com.example.myfirstapp;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
-import android.widget.AdapterView;
 import android.view.View;
-
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 public class MainActivity extends AppCompatActivity {
-    @SuppressLint("MissingInflatedId")
+    private final int[] colors = {Color.RED, Color.GREEN, Color.BLUE};
+
+    DatabaseHelper dbHelper;
+    ListView listViewTasks;
+    ArrayAdapter<String> adapter;
+    List<Task> tasks = new ArrayList<>();
+    int selectedTaskId = -1;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Найти ListView по ID
+        dbHelper = new DatabaseHelper(this);
+        listViewTasks = findViewById(R.id.listViewTasks);
+
         ListView lvScreens = findViewById(R.id.lvScreens);
+        String[] screens = {"Открыть профиль", "Открыть экран с расчётом", "Открыть экран настроек"};
+        lvScreens.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, screens));
+        lvScreens.setOnItemClickListener((parent, view, position, id) -> {
+            if (position == 0) startActivity(new Intent(this, ProfileActivity.class));
+            else if (position == 1) startActivity(new Intent(this, CalcActivity.class));
+            else if (position == 2) startActivity(new Intent(this, SettingsActivity.class));
+        });
 
-        // Массив пунктов меню (экраны/действия)
-        String[] screens = {
-                "Открыть профиль",
-                "Открыть экран с расчётом",
-                "Открыть экран настроек"
-        };
-
-        // Адаптер для отображения строк в ListView
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                screens
-        );
-
-        // Привязка адаптера к ListView
-        lvScreens.setAdapter(adapter);
-
-        // Обработчик клика по элементу списка
-        lvScreens.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                // Переход в зависимости от выбранной позиции в списке
-                if (position == 0) {
-                    // Открыть ProfileActivity
-                    Intent intent = new Intent(MainActivity.this, ProfileActivity.class);
-                    startActivity(intent);
-                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left); // Добавляем анимацию
-                } else if (position == 1) {
-                    // Открыть CalcActivity (расчёты)
-                    Intent intent = new Intent(MainActivity.this, CalcActivity.class);
-                    startActivity(intent);
-                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left); // Добавляем анимацию
-                } else if (position == 2) {
-                    // Открыть SettingsActivity (настройки)
-                    Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
-                    startActivity(intent);
-                    overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left); // Добавляем анимацию
-                }
+        // Добавить
+        findViewById(R.id.btnAdd).setOnClickListener(v -> {
+            EditText etTitle = findViewById(R.id.etTitle);
+            EditText etDesc = findViewById(R.id.etDesc);
+            if (dbHelper.addTask(etTitle.getText().toString(), etDesc.getText().toString())) {
+                Toast.makeText(this, "Задача добавлена!", Toast.LENGTH_SHORT).show();
+                refreshList();
+                etTitle.setText("");
+                etDesc.setText("");
             }
         });
+
+        // Обновить
+        findViewById(R.id.btnRefresh).setOnClickListener(v -> refreshList());
+
+        // Клик по задаче
+        listViewTasks.setOnItemClickListener((parent, view, position, id) -> {
+            selectedTaskId = tasks.get(position).getId();
+            Toast.makeText(this, "Выбрана задача ID: " + selectedTaskId, Toast.LENGTH_SHORT).show();
+        });
+
+        // Удалить
+        findViewById(R.id.btnDeleteSelected).setOnClickListener(v -> {
+            if (selectedTaskId != -1 && dbHelper.deleteTask(selectedTaskId)) {
+                Toast.makeText(this, "Задача удалена!", Toast.LENGTH_SHORT).show();
+                refreshList();
+                selectedTaskId = -1;
+            }
+        });
+
+        refreshList();
+    }
+
+    private void refreshList() {
+        tasks.clear();
+        tasks.addAll(dbHelper.getAllTasks());
+        List<String> taskTitles = new ArrayList<>();
+        for (Task task : tasks) {
+            taskTitles.add(task.getTitle() + " (" + task.getDescription() + ")");
+        }
+        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, taskTitles);
+        listViewTasks.setAdapter(adapter);
     }
 }
