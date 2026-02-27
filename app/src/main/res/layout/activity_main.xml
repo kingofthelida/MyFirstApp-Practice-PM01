@@ -4,53 +4,104 @@
     android:layout_height="match_parent"
     android:padding="16dp">
 
-    <LinearLayout android:orientation="vertical"
+    <LinearLayout
+        android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <TextView android:text="Главное меню" android:textSize="24sp"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center" android:layout_marginBottom="16dp"/>
+        <TextView
+            android:text="Главное меню"
+            android:textSize="24sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp"/>
 
-        <ListView android:id="@+id/lvScreens"
+        <ListView
+            android:id="@+id/lvScreens"
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:layout_marginBottom="32dp"/>
 
-        <TextView android:text="Управление задачами" android:textSize="20sp"
-            android:textStyle="bold" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:layout_marginBottom="16dp"/>
-
-        <EditText android:id="@+id/etTitle" android:hint="Название задачи"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"/>
-        <EditText android:id="@+id/etDesc" android:hint="Описание задачи"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"/>
-
-        <LinearLayout android:orientation="horizontal"
-            android:layout_width="match_parent" android:layout_height="wrap_content">
-            <Button android:id="@+id/btnAdd" android:text="Добавить"
-                android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:layout_marginEnd="8dp"/>
-            <Button android:id="@+id/btnRefresh" android:text="Обновить"
-                android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1"/>
-        </LinearLayout>
-
-        <ListView android:id="@+id/listViewTasks"
-            android:layout_width="match_parent" android:layout_height="300dp"/>
-
-        <Button android:id="@+id/btnDeleteSelected"
-            android:text="Удалить выбранную задачу"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:backgroundTint="#FF5722"/>
-
-        <Button
-            android:id="@+id/btnAddTask"
+        <TextView
+            android:text="Управление задачами"
+            android:textSize="20sp"
+            android:textStyle="bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Добавить задачу"
-            android:onClick="onAddTaskClick" />
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/etTitle"
+            android:hint="Название задачи"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etDesc"
+            android:hint="Описание задачи"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/etSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="🔍 Поиск по названию задач"
+            android:inputType="text"
+            android:background="@drawable/search_background"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔍 Найти задачи"
+            android:backgroundTint="#2196F3"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="16dp" />
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:id="@+id/btnAdd"
+                android:text="Добавить"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/btnRefresh"
+                android:text="Обновить"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+
+
+
+        </LinearLayout>
+
+        <ListView
+            android:id="@+id/listViewTasks"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"/>
+
+        <Button
+            android:id="@+id/btnDeleteSelected"
+            android:text="Удалить выбранную задачу"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FF5722"/>
+
+
+
     </LinearLayout>
 </ScrollView>
