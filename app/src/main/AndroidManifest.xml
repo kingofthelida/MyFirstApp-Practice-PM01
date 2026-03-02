@@ -12,9 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyFirstApp">
         <activity
-            android:name=".MediaFragment"
-            android:exported="false" />
-        <activity
             android:name=".GalleryActivity"
             android:exported="false" />
         <activity
