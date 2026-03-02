@@ -4,11 +4,7 @@ plugins {
 
 android {
     namespace = "com.example.utils"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 24
@@ -33,6 +29,7 @@ android {
 }
 
 dependencies {
+
     implementation(libs.appcompat)
     implementation(libs.material)
     testImplementation(libs.junit)

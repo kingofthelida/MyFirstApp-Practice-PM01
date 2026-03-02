@@ -2,11 +2,9 @@ package com.example.myfirstapp;
 
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.EditText;  // Используем EditText для редактирования
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
-import androidx.appcompat.widget.SwitchCompat;
 import java.util.List;
 
 public class DetailsActivity extends AppCompatActivity {
@@ -18,20 +16,19 @@ public class DetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_details);
 
-        // Инициализация DatabaseHelper
         dbHelper = new DatabaseHelper(this);
         int taskId = getIntent().getIntExtra("TASK_ID", -1);
-
-        // Поля для редактирования
-        EditText etTitle = findViewById(R.id.etTaskTitle);  // Используем EditText для редактирования
-        EditText etDesc = findViewById(R.id.etTaskDesc);    // Используем EditText для редактирования
 
         try {
             currentTask = findTaskById(taskId);
             if (currentTask != null) {
-                // Устанавливаем данные в EditText
-                etTitle.setText(currentTask.getTitle());
-                etDesc.setText(currentTask.getDescription());
+                TextView tvTaskTitle = findViewById(R.id.tvTaskTitle);
+                TextView tvTaskDesc = findViewById(R.id.tvTaskDesc);
+                TextView tvTaskId = findViewById(R.id.tvTaskId);
+
+                tvTaskTitle.setText(currentTask.getTitle());
+                tvTaskDesc.setText(currentTask.getDescription());
+                tvTaskId.setText("ID: #" + currentTask.getId());
             } else {
                 Toast.makeText(this, "❌ Задача не найдена!", Toast.LENGTH_LONG).show();
                 finish();
@@ -40,23 +37,6 @@ public class DetailsActivity extends AppCompatActivity {
             Toast.makeText(this, "💥 Ошибка загрузки: " + e.getMessage(), Toast.LENGTH_LONG).show();
             finish();
         }
-
-        // Переключатель темной темы
-        SwitchCompat switchNightMode = findViewById(R.id.switchNightMode);
-
-        // Установить состояние переключателя в зависимости от текущей темы
-        switchNightMode.setChecked(AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES);
-
-        // Логика переключения между светлой и темной темой
-        switchNightMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                // Включаем темную тему
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-            } else {
-                // Включаем светлую тему
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-            }
-        });
 
         // Кнопка Удалить
         Button btnDeleteTask = findViewById(R.id.btnDeleteTask);
@@ -79,34 +59,8 @@ public class DetailsActivity extends AppCompatActivity {
         btnEditTask.setOnClickListener(v -> {
             Toast.makeText(this, "✏️ Редактирование - самостоятельное задание!", Toast.LENGTH_SHORT).show();
         });
-
-        // Кнопка для сохранения изменений
-        Button btnSaveChanges = findViewById(R.id.btnSaveChanges);  // Кнопка для сохранения
-        btnSaveChanges.setOnClickListener(v -> {
-            String updatedTitle = etTitle.getText().toString().trim();
-            String updatedDesc = etDesc.getText().toString().trim();
-
-            // Проверка на пустые поля
-            if (updatedTitle.isEmpty() || updatedDesc.isEmpty()) {
-                Toast.makeText(this, "❌ Пожалуйста, заполните все поля!", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            // Обновление задачи
-            currentTask.setTitle(updatedTitle);
-            currentTask.setDescription(updatedDesc);
-
-            // Сохранение изменений в базе данных
-            if (dbHelper.updateTask(currentTask)) {
-                Toast.makeText(this, "✅ Задача обновлена!", Toast.LENGTH_SHORT).show();
-                finish();  // Закрываем экран после сохранения
-            } else {
-                Toast.makeText(this, "❌ Ошибка сохранения изменений", Toast.LENGTH_SHORT).show();
-            }
-        });
     }
 
-    // Метод для поиска задачи по ID
     private Task findTaskById(int id) {
         List<Task> allTasks = dbHelper.getAllTasks();
         for (Task task : allTasks) {

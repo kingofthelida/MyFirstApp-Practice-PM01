@@ -4,11 +4,7 @@ plugins {
 
 android {
     namespace = "com.example.myfirstapp"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.myfirstapp"
@@ -37,7 +33,6 @@ android {
 
 dependencies {
     implementation(project(":utils"))
-
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)

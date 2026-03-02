@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="24dp"
-    android:background="?android:attr/windowBackground">
+    android:background="#F5F5F5">
 
     <LinearLayout
         android:background="@drawable/gradient_header"
@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:text="📝 Детали задачи"
             android:textSize="28sp"
-            android:textColor="?android:attr/textColorPrimary"
+            android:textColor="#FFFFFF"
             android:textStyle="bold"
             android:fontFamily="sans-serif-medium"/>
     </LinearLayout>
@@ -39,35 +39,34 @@
             android:layout_height="wrap_content"
             android:padding="24dp">
 
-            <EditText
-                android:id="@+id/etTaskTitle"
+            <TextView
+                android:id="@+id/tvTaskTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Название задачи"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="?android:attr/textColorPrimary"
-                android:fontFamily="sans-serif-black"
-                android:layout_marginBottom="16dp"/>
+                android:textColor="#212121"
+                android:fontFamily="sans-serif-black"/>
 
-            <EditText
-                android:id="@+id/etTaskDesc"
+            <TextView
+                android:id="@+id/tvTaskDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Описание"
                 android:textSize="16sp"
-                android:textColor="?android:attr/textColorSecondary"
+                android:textColor="#666666"
                 android:layout_marginTop="8dp"
-                android:lineSpacingExtra="4dp"
-                android:layout_marginBottom="16dp"/>
+                android:lineSpacingExtra="4dp"/>
 
-            <Button
-                android:id="@+id/btnSaveChanges"
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvTaskId"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Сохранить изменения"
-                android:backgroundTint="#4CAF50"
-                android:textColor="#FFFFFF"/>
+                android:text="ID: #"
+                android:textSize="14sp"
+                android:textColor="#FF5722"
+                android:layout_marginTop="12dp"/>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -95,12 +94,4 @@
             android:backgroundTint="#FF5722"
             android:text="🗑️ Удалить" />
     </LinearLayout>
-
-    <androidx.appcompat.widget.SwitchCompat
-        android:id="@+id/switchNightMode"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Темная тема"
-        android:checked="false" />
-
 </LinearLayout>

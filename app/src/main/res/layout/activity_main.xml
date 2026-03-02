@@ -20,7 +20,7 @@
         <ListView
             android:id="@+id/lvScreens"
             android:layout_width="match_parent"
-            android:layout_height="120dp"
+            android:layout_height="300dp"
             android:layout_marginBottom="32dp"/>
 
         <TextView
